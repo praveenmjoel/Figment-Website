@@ -15,7 +15,7 @@ define('CLICKUP_API_TOKEN', 'pk_152521978_7EHF7ITXDVC0YYXJYKYYGY85RBZF66CC');
 define('CLICKUP_LIST_ID',     '901605214737'); // Figment Database
 define('CLICKUP_WORKSPACE_ID','9016591512');
 define('CLICKUP_CHANNEL_ID',  '4-90162159784-8'); // Marketing channel
-define('ALLOWED_ORIGIN',      'https://figment.global');
+define('ALLOWED_ORIGIN',      'https://gofigment.in');
 // ─────────────────────────────────────────────────────────────────────────────
 
 header('Content-Type: application/json');
@@ -68,7 +68,7 @@ $fullName = trim("$firstName $lastName");
 // ── Build ClickUp task ────────────────────────────────────────────────────────
 $taskName = "Website Enquiry — $fullName" . ($program ? " · $program" : '');
 
-$description = "## Website Enquiry — figment.global\n\n";
+$description = "## Website Enquiry — gofigment.in\n\n";
 $description .= "**Submitted:** $submittedAt\n\n";
 $description .= "---\n\n";
 $description .= "### Contact Details\n";
@@ -79,7 +79,7 @@ $description .= "\n### Enquiry Details\n";
 $description .= ($program ? "**Program of Interest:** $program\n" : '');
 $description .= ($target  ? "**Target Country / University:** $target\n" : '');
 $description .= ($message ? "\n### Message\n$message\n" : '');
-$description .= "\n---\n*Submitted via figment.global contact form*";
+$description .= "\n---\n*Submitted via gofigment.in contact form*";
 
 $taskPayload = [
     'name'        => $taskName,
@@ -115,7 +115,7 @@ curl_close($ch);
 if ($curlError) {
     error_log("figment/submit.php curl error: $curlError");
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Connection error. Please email us directly at info@figment.global']);
+    echo json_encode(['success' => false, 'message' => 'Connection error. Please email us directly at info@gofigment.in']);
     exit;
 }
 
@@ -128,7 +128,7 @@ if ($httpCode === 200 && isset($responseData['id'])) {
     $programLine = $program ? "\n**Program:** $program" : '';
     $targetLine  = $target  ? "\n**Target:** $target"   : '';
 
-    $chatMessage = "**New Website Enquiry — figment.global**\n\n"
+    $chatMessage = "**New Website Enquiry — gofigment.in**\n\n"
         . "**Name:** $fullName\n"
         . "**Phone:** " . ($phone ?: '—') . "\n"
         . "**Email:** $email"
@@ -179,7 +179,7 @@ if ($httpCode === 200 && isset($responseData['id'])) {
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Something went wrong. Please email us directly at info@figment.global',
+        'message' => 'Something went wrong. Please email us directly at info@gofigment.in',
         'debug'   => $httpCode
     ]);
 }

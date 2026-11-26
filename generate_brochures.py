@@ -2,7 +2,7 @@
 """
 Figment Brochure Generator
 Creates 5 PDF brochures: SAT, GRE, GMAT, IELTS, ACS
-Design matches figment.global — dark backgrounds, gold accents, Playfair/Cormorant/Inter typography
+Design matches gofigment.in — dark backgrounds, gold accents, Playfair/Cormorant/Inter typography
 """
 
 import os
@@ -173,7 +173,7 @@ def footer_bar(c, page_num=None):
     c.rect(0, 0, W, 8*mm, fill=1, stroke=0)
     c.setFillColor(GREY)
     c.setFont('Inter', 6)
-    c.drawString(MAR_L, 2.5*mm, 'figment.global  ·  info@figment.global  ·  +91 74487 55866')
+    c.drawString(MAR_L, 2.5*mm, 'gofigment.in  ·  info@gofigment.in  ·  +91 74487 55866')
     if page_num:
         c.drawRightString(W - MAR_R, 2.5*mm, str(page_num))
 
@@ -506,7 +506,7 @@ def draw_team_page(c):
         pass
     c.drawString(MAR_L, y - 4.5*mm, 'GET IN TOUCH')
     c.setFont('Playfair', 11)
-    c.drawString(MAR_L, y - 9*mm, 'info@figment.global  ·  +91 74487 55866  ·  figment.global')
+    c.drawString(MAR_L, y - 9*mm, 'info@gofigment.in  ·  +91 74487 55866  ·  gofigment.in')
 
     footer_bar(c)
 
@@ -1159,7 +1159,7 @@ def make_gre():
     c.drawString(MAR_L + 6*mm, cy, 'Contact us for current pricing')
     c.setFillColor(GREY)
     c.setFont('Inter-Light', 6)
-    c.drawString(MAR_L + 6*mm, cy - 4.5*mm, 'info@figment.global  ·  +91 74487 55866')
+    c.drawString(MAR_L + 6*mm, cy - 4.5*mm, 'info@gofigment.in  ·  +91 74487 55866')
 
     y -= box_h2 + 8*mm
 
